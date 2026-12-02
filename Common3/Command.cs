@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace Common3
 {
-    public class Class1
+    public class Command
     {
+        public string Message { get; set; }
     }
 }
