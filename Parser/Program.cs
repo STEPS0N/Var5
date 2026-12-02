@@ -37,6 +37,8 @@ namespace Parser
             if (string.IsNullOrEmpty(month) == false)
                 Month = Convert.ToInt32(month);
 
+            AsyncGetContent();
+
             Timer = new System.Timers.Timer(TimeUpdate * 1000);
             Timer.Elapsed += TimerTick;
             Timer.Start();
@@ -76,9 +78,12 @@ namespace Parser
             }
         }
 
-        private static void TimerTick(object? sender, System.Timers.ElapsedEventArgs e)
+        private static void TimerTick(object? sender, System.Timers.ElapsedEventArgs e) => AsyncGetContent();
+
+        public static async void AsyncGetContent()
         {
-            throw new NotImplementedException();
+            string content = await GetContent();
+            ParseContent(content);
         }
 
         public static async Task<string> GetContent()
